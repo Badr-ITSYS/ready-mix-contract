@@ -65,7 +65,7 @@
         <field name="name">ready.mix.delivery.ticket.search</field>
         <field name="model">ready.mix.delivery.ticket</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Search Delivery Tickets">
                 <field name="name"/>
                 <field name="contract_id"/>
                 <field name="product_template_id"/>
@@ -74,7 +74,7 @@
                         domain="[('state', '=', 'draft')]"/>
                 <filter name="delivered" string="Delivered"
                         domain="[('state', '=', 'delivered')]"/>
-                <group expand="0" string="Group By">
+                <group string="Group By">
                     <filter name="group_contract" string="Contract"
                             context="{'group_by': 'contract_id'}"/>
                     <filter name="group_product" string="Concrete Mix"

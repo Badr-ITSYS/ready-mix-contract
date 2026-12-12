@@ -115,7 +115,7 @@
         <field name="name">ready.mix.contract.search</field>
         <field name="model">ready.mix.contract</field>
         <field name="arch" type="xml">
-            <search>
+            <search string="Search Ready-Mix Contracts">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="project_name"/>
@@ -126,7 +126,7 @@
                         domain="[('state', 'in', ('confirmed', 'delivered'))]"/>
                 <filter name="closed" string="Closed"
                         domain="[('state', '=', 'closed')]"/>
-                <group expand="0" string="Group By">
+                <group string="Group By">
                     <filter name="group_customer" string="Customer"
                             context="{'group_by': 'partner_id'}"/>
                     <filter name="group_state" string="Status"
