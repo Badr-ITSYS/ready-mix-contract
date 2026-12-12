@@ -10,4 +10,40 @@
         <field name="implied_ids" eval="[(4, ref('group_ready_mix_contract_user'))]"/>
     </record>
 
+    <record id="access_ready_mix_contract_user" model="ir.access">
+        <field name="name">ready.mix.contract.user</field>
+        <field name="model_id" ref="model_ready_mix_contract"/>
+        <field name="group_id" ref="group_ready_mix_contract_user"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="access_ready_mix_contract_manager" model="ir.access">
+        <field name="name">ready.mix.contract.manager</field>
+        <field name="model_id" ref="model_ready_mix_contract"/>
+        <field name="group_id" ref="group_ready_mix_contract_manager"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_ready_mix_contract_line_user" model="ir.access">
+        <field name="name">ready.mix.contract.line.user</field>
+        <field name="model_id" ref="model_ready_mix_contract_line"/>
+        <field name="group_id" ref="group_ready_mix_contract_user"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="access_ready_mix_contract_line_manager" model="ir.access">
+        <field name="name">ready.mix.contract.line.manager</field>
+        <field name="model_id" ref="model_ready_mix_contract_line"/>
+        <field name="group_id" ref="group_ready_mix_contract_manager"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_ready_mix_ticket_user" model="ir.access">
+        <field name="name">ready.mix.delivery.ticket.user</field>
+        <field name="model_id" ref="model_ready_mix_delivery_ticket"/>
+        <field name="group_id" ref="group_ready_mix_contract_user"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="access_ready_mix_ticket_manager" model="ir.access">
+        <field name="name">ready.mix.delivery.ticket.manager</field>
+        <field name="model_id" ref="model_ready_mix_delivery_ticket"/>
+        <field name="group_id" ref="group_ready_mix_contract_manager"/>
+        <field name="operation">crud</field>
+    </record>
 </odoo>
