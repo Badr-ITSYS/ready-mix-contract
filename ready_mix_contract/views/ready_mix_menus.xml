@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ready_mix_root"
+              name="Ready-Mix"
+              sequence="45"/>
+
+    <menuitem id="menu_ready_mix_contract"
+              name="Contracts"
+              parent="menu_ready_mix_root"
+              action="action_ready_mix_contract"
+              sequence="10"/>
+
+    <menuitem id="menu_ready_mix_delivery"
+              name="Delivery Tickets"
+              parent="menu_ready_mix_root"
+              action="action_ready_mix_delivery_ticket"
+              sequence="20"/>
+</odoo>

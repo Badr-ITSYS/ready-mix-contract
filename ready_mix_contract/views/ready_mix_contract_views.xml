@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ready_mix_contract_list" model="ir.ui.view">
+        <field name="name">ready.mix.contract.list</field>
+        <field name="model">ready.mix.contract</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="project_name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="total_quantity"/>
+                <field name="delivered_quantity"/>
+                <field name="remaining_quantity"/>
+                <field name="amount_untaxed"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ready_mix_contract_form" model="ir.ui.view">
+        <field name="name">ready.mix.contract.form</field>
+        <field name="model">ready.mix.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Start Deliveries" type="object"
+                            class="btn-primary"
+                            invisible="state not in ('confirmed',)"/>
+                    <button name="action_create_delivery_ticket" string="Create Delivery Ticket"
+                            type="object" class="btn-primary"
+                            invisible="state not in ('confirmed', 'delivered')"/>
+                    <button name="action_create_sale_order" string="Create Sales Order"
+                            type="object"
+                            invisible="sale_order_id"/>
+                    <button name="action_close" string="Close" type="object"
+                            invisible="state not in ('delivered',)"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('cancelled', 'closed')"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object"
+                            invisible="state not in ('cancelled',)"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,delivered,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object"
+                                class="oe_stat_button" icon="fa-shopping-cart"
+                                invisible="not sale_order_id">
+                            <field name="sale_order_count" widget="statinfo"
+                                   string="Sales Order"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="delivery_address_id"/>
+                            <field name="project_name"/>
+                            <field name="user_id"/>
+                            <field name="sale_order_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="company_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Contract Items" name="contract_lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_template_id"
+                                           context="{'default_sale_ok': True}"/>
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="delivered_quantity" readonly="1"/>
+                                    <field name="remaining_quantity" readonly="1"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount"/>
+                                    <field name="tax_ids" widget="many2many_tags"/>
+                                    <field name="price_subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_untaxed"/>
+                                <field name="total_quantity"/>
+                                <field name="delivered_quantity"/>
+                                <field name="remaining_quantity"/>
+                            </group>
+                        </page>
+                        <page string="Delivery Tickets" name="tickets">
+                            <field name="ticket_ids"/>
+                        </page>
+                        <page string="Terms and Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ready_mix_contract_search" model="ir.ui.view">
+        <field name="name">ready.mix.contract.search</field>
+        <field name="model">ready.mix.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="project_name"/>
+                <field name="sale_order_id"/>
+                <filter name="draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="active" string="Active"
+                        domain="[('state', 'in', ('confirmed', 'delivered'))]"/>
+                <filter name="closed" string="Closed"
+                        domain="[('state', '=', 'closed')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ready_mix_contract" model="ir.actions.act_window">
+        <field name="name">Ready-Mix Contracts</field>
+        <field name="res_model">ready.mix.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ready-mix contract.
+            </p>
+        </field>
+    </record>
+</odoo>

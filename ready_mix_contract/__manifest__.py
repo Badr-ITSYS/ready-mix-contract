@@ -1,0 +1,21 @@
+{
+    "name": "Ready Mix Contracts",
+    "summary": "Manage ready-mix concrete contracts, deliveries, and balances",
+    "version": "20.0.1.0.0",
+    "category": "Sales/Sales",
+    "author": "Copilot",
+    "license": "LGPL-3",
+    "depends": ["base", "sale_management", "account", "mail", "product"],
+    "data": [
+        "security/ready_mix_contract_security.xml",
+        "security/ir.model.access.csv",
+        "data/ready_mix_contract_data.xml",
+        "views/ready_mix_contract_views.xml",
+        "views/ready_mix_delivery_views.xml",
+        "views/sale_order_views.xml",
+        "views/ready_mix_menus.xml",
+    ],
+    "demo": [],
+    "installable": True,
+    "application": True,
+}

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ready_mix_contract_user,ready.mix.contract.user,model_ready_mix_contract,group_ready_mix_contract_user,1,1,1,0
+access_ready_mix_contract_manager,ready.mix.contract.manager,model_ready_mix_contract,group_ready_mix_contract_manager,1,1,1,1
+access_ready_mix_contract_line_user,ready.mix.contract.line.user,model_ready_mix_contract_line,group_ready_mix_contract_user,1,1,1,0
+access_ready_mix_contract_line_manager,ready.mix.contract.line.manager,model_ready_mix_contract_line,group_ready_mix_contract_manager,1,1,1,1
+access_ready_mix_ticket_user,ready.mix.delivery.ticket.user,model_ready_mix_delivery_ticket,group_ready_mix_contract_user,1,1,1,0
+access_ready_mix_ticket_manager,ready.mix.delivery.ticket.manager,model_ready_mix_delivery_ticket,group_ready_mix_contract_manager,1,1,1,1

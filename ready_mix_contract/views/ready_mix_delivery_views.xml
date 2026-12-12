@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ready_mix_delivery_ticket_list" model="ir.ui.view">
+        <field name="name">ready.mix.delivery.ticket.list</field>
+        <field name="model">ready.mix.delivery.ticket</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="product_template_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="date"/>
+                <field name="truck_number"/>
+                <field name="driver_name"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ready_mix_delivery_ticket_form" model="ir.ui.view">
+        <field name="name">ready.mix.delivery.ticket.form</field>
+        <field name="model">ready.mix.delivery.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_deliver" string="Confirm Delivery" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('cancelled',)"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id"
+                                   readonly="context.get('default_contract_id')"/>
+                            <field name="contract_line_id"/>
+                            <field name="product_template_id" readonly="1"/>
+                            <field name="product_id" readonly="1"/>
+                            <field name="quantity"/>
+                            <field name="uom_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="truck_number"/>
+                            <field name="driver_name"/>
+                            <field name="plant_location"/>
+                            <field name="site_address" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Delivery notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ready_mix_delivery_ticket_search" model="ir.ui.view">
+        <field name="name">ready.mix.delivery.ticket.search</field>
+        <field name="model">ready.mix.delivery.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="product_template_id"/>
+                <field name="truck_number"/>
+                <filter name="draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="delivered" string="Delivered"
+                        domain="[('state', '=', 'delivered')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_contract" string="Contract"
+                            context="{'group_by': 'contract_id'}"/>
+                    <filter name="group_product" string="Concrete Mix"
+                            context="{'group_by': 'product_template_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ready_mix_delivery_ticket" model="ir.actions.act_window">
+        <field name="name">Delivery Tickets</field>
+        <field name="res_model">ready.mix.delivery.ticket</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
