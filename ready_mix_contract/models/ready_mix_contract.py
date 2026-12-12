@@ -185,7 +185,7 @@ class ReadyMixContract(models.Model):
                     "product_uom": contract_line.uom_id.id,
                     "price_unit": contract_line.price_unit,
                     "discount": contract_line.discount,
-                    "tax_id": [(6, 0, contract_line.tax_ids.ids)],
+                    "tax_ids": [(6, 0, contract_line.tax_ids.ids)],
                 }
             )
         self.sale_order_id = order
