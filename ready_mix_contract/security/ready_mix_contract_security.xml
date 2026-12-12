@@ -10,15 +10,4 @@
         <field name="implied_ids" eval="[(4, ref('group_ready_mix_contract_user'))]"/>
     </record>
 
-    <record id="ready_mix_contract_company_rule" model="ir.rule">
-        <field name="name">Ready-Mix Contract: Multi-company</field>
-        <field name="model_id" ref="model_ready_mix_contract"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
-
-    <record id="ready_mix_delivery_ticket_company_rule" model="ir.rule">
-        <field name="name">Ready-Mix Ticket: Multi-company</field>
-        <field name="model_id" ref="model_ready_mix_delivery_ticket"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-    </record>
 </odoo>
